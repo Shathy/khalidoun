@@ -8,8 +8,7 @@ export const metadata: Metadata = {
   description: "ابحث في أسماء الشهداء وألقابهم وعزلهم ومديرياتهم وجبهاتهم ووحداتهم وسيرهم.",
 };
 
-export default async function SearchPage({ searchParams }: any) {
-  const sp = await searchParams;
+export default async function SearchPage() {
   const sb = await sbServer();
   const { data: facets } = await sb.rpc("martyr_facets");
 
@@ -25,7 +24,6 @@ export default async function SearchPage({ searchParams }: any) {
 
       <MartyrWall
         facets={facets ?? { govs: [], fronts: [], units: [], years: [] }}
-        initialFilters={{ q: sp?.q ?? "", gov: null, front: null, unit: null, year: null }}
       />
     </>
   );
