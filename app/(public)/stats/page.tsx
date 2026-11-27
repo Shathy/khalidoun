@@ -21,6 +21,14 @@ export default async function StatsPage() {
     sb.rpc("family_cloud", { p_limit: 140 }),
   ]);
 
+  if (!s) {
+    return (
+      <main className="mx-auto max-w-7xl px-5 py-20 text-center text-gold-200/70">
+        تعذر تحميل الإحصائيات حالياً.
+      </main>
+    );
+  }
+
   const cards = [
     { label: "إجمالي الشهداء", value: s.total,         icon: "🕊️", accent: "gold" as const,    hint: "المنشورون في المنصة" },
     { label: "المحافظات",      value: s.governorates,  icon: "🗺️", accent: "emerald" as const, hint: "مواطن الميلاد" },
@@ -45,23 +53,21 @@ export default async function StatsPage() {
         {cards.map(c => <StatCard key={c.label} {...c} />)}
       </section>
 
-    
-<section className="grid gap-5 lg:grid-cols-2">
-  <BarList 
-    title="الشهداء حسب المحافظة" 
-    rows={s.by_gov ?? []} 
-    max={14}
-    queryParam="gov" 
-  />
-  <BarList 
-    title="الشهداء حسب الجبهة" 
-    rows={s.by_front ?? []} 
-    max={14} 
-    accent="emerald"
-    queryParam="front" 
-  />
-</section>
-
+      <section className="grid gap-5 lg:grid-cols-2">
+        <BarList 
+          title="الشهداء حسب المحافظة" 
+          rows={s.by_gov ?? []} 
+          max={14}
+          queryParam="gov" 
+        />
+        <BarList 
+          title="الشهداء حسب الجبهة" 
+          rows={s.by_front ?? []} 
+          max={14} 
+          accent="emerald"
+          queryParam="front" 
+        />
+      </section>
 
       <YearChart rows={(s.by_year ?? []).map((r: any) => ({ ...r, name: Number(r.name) }))} />
 
