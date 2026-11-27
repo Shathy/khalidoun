@@ -149,4 +149,19 @@ export default async function FamilyPage({ params }: any) {
                     {m.full_name}
                   </p>
                   {m.death_date && (
-                    <p className="mt-0.5 text-[10px] text-
+                    <p className="mt-0.5 text-[10px] text-gold-500/85 tabular-nums">
+                      {new Date(m.death_date).getFullYear()}
+                    </p>
+                  )}
+                </div>
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <EmptyState title="لا توجد سجلات منشورة لهذا اللقب بعد"
+            action={{ href: "/contribute", label: "ساهم بالتوثيق" }} />
+        )}
+      </section>
+    </main>
+  );
+}
