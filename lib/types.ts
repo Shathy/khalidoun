@@ -11,7 +11,7 @@ export type MediaKind = "image" | "video" | "external_link" | "article";
 export type ContributionStatus = "new" | "reviewing" | "accepted" | "rejected" | (string & {});
 export type UserRole = "viewer" | "editor" | "admin" | (string & {});
 
-export interface Martyr {
+export type Martyr = {
   id: number;
   slug: string | null;
   full_name: string;
@@ -67,9 +67,9 @@ export interface Martyr {
   created_at: string;
   updated_at: string;
   search_doc: string | null;
-}
+};
 
-export interface GalleryItem {
+export type GalleryItem = {
   id: number;
   martyr_id: number;
   media_type: MediaKind;
@@ -79,9 +79,9 @@ export interface GalleryItem {
   caption: string | null;
   sort_order: number;
   created_at: string;
-}
+};
 
-export interface Testimonial {
+export type Testimonial = {
   id: number;
   martyr_id: number;
   author_name: string;
@@ -92,9 +92,9 @@ export interface Testimonial {
   reviewed_at: string | null;
   ip_hash: string | null;
   created_at: string;
-}
+};
 
-export interface Contribution {
+export type Contribution = {
   id: number;
   martyr_name: string;
   family_name: string | null;
@@ -113,24 +113,24 @@ export interface Contribution {
   linked_martyr_id: number | null;
   ip_hash: string | null;
   created_at: string;
-}
+};
 
-export interface Profile {
+export type Profile = {
   id: string;
   role: UserRole;
   name: string | null;
-}
+};
 
-export interface Family {
+export type Family = {
   id: number;
   name: string;
   name_norm: string | null;
   aliases: string[] | null;
   martyrs_count: number;
   created_at?: string | null;
-}
+};
 
-export interface Governorate {
+export type Governorate = {
   id: number;
   name: string;
   name_norm?: string | null;
@@ -138,57 +138,57 @@ export interface Governorate {
   lat?: number | null;
   lng?: number | null;
   sort_order?: number | null;
-}
+};
 
-export interface District {
+export type District = {
   id: number;
   governorate_id: number;
   name: string;
   name_norm?: string | null;
-}
+};
 
-export interface SubDistrict {
+export type SubDistrict = {
   id: number;
   district_id: number;
   name: string;
   name_norm?: string | null;
-}
+};
 
-export interface Front {
+export type Front = {
   id: number;
   name: string;
   name_norm?: string | null;
   description?: string | null;
-}
+};
 
-export interface FrontSite {
+export type FrontSite = {
   id: number;
   front_id: number;
   name: string;
-}
+};
 
-export interface MilitaryUnit {
+export type MilitaryUnit = {
   id: number;
   name: string;
   name_norm?: string | null;
   parent_id?: number | null;
-}
+};
 
-export interface Candle {
+export type Candle = {
   id: number;
   martyr_id: number;
   ip_hash: string;
   day_bucket: string;
   created_at: string | null;
-}
+};
 
-export interface PageView {
+export type PageView = {
   martyr_id: number;
   ip_hash: string;
   day_bucket: string;
-}
+};
 
-export interface AuditEntry {
+export type AuditEntry = {
   id: number;
   table_name: string;
   record_id: string;
@@ -198,11 +198,11 @@ export interface AuditEntry {
   new_status: string | null;
   changed: string[] | null;
   created_at: string;
-}
+};
 
 /* ═══════════ مخرجات دوال RPC ═══════════ */
 
-export interface SearchRow {
+export type SearchRow = {
   id: number;
   slug: string;
   full_name: string;
@@ -217,21 +217,21 @@ export interface SearchRow {
   candles_count: number;
   rank: number;
   total: number;
-}
+};
 
-export interface NameValue {
+export type NameValue = {
   name: string;
   value: number;
-}
+};
 
-export interface Facets {
+export type Facets = {
   govs: NameValue[];
   fronts: NameValue[];
   units: NameValue[];
   years: NameValue[];
-}
+};
 
-export interface StatsOverview {
+export type StatsOverview = {
   total: number;
   governorates: number;
   districts: number;
@@ -243,9 +243,9 @@ export interface StatsOverview {
   by_gov: NameValue[];
   by_front: NameValue[];
   by_year: NameValue[];
-}
+};
 
-export interface FamilyProfile {
+export type FamilyProfile = {
   name: string;
   total: number;
   geo: NameValue[];
@@ -253,9 +253,9 @@ export interface FamilyProfile {
   fronts: NameValue[];
   units: NameValue[];
   martyrs: Pick<Martyr, "id" | "slug" | "full_name" | "main_image" | "death_date">[];
-}
+};
 
-export interface OnThisDayRow {
+export type OnThisDayRow = {
   id: number;
   slug: string;
   full_name: string;
@@ -263,7 +263,7 @@ export interface OnThisDayRow {
   event_type: "استشهاد" | "ميلاد";
   event_date: string;
   years_ago: number;
-}
+};
 
 export type CandleResult =
   | { ok: true; count: number }
@@ -275,15 +275,15 @@ export type SubmitResult =
 
 /* ═══════════ عقد قاعدة البيانات ═══════════ */
 
-type Row<T> = {
+type Row<T extends Record<string, unknown>> = {
   Row: T;
   Insert: Partial<T>;
   Update: Partial<T>;
   Relationships: [];
 };
 
-export interface Database {
-  __InternalSupabase?: {
+export type Database = {
+  __InternalSupabase: {
     PostgrestVersion: "14.17";
   };
   public: {
@@ -366,7 +366,7 @@ export interface Database {
       [_ in never]: never;
     };
   };
-}
+};
 
 /** نوع صفحة الشهيد مع علاقاتها */
 export type MartyrFull = Martyr & {
