@@ -116,9 +116,9 @@ export default async function FamilyPage({ params }: any) {
       {/* التحليلات */}
       <section className="grid gap-5 lg:grid-cols-2">
         <BarList title="التوزيع الجغرافي" rows={d.geo ?? []} max={10}
-                 href={n => `/stats/geo/${encodeURIComponent(n)}`} />
+                 baseUrl="/stats/geo" />
         <BarList title="الجبهات" rows={d.fronts ?? []} max={10} accent="emerald"
-                 href={n => `/martyrs?front=${encodeURIComponent(n)}`} />
+                 queryParam="front" />
         <BarList title="الوحدات العسكرية" rows={d.units ?? []} max={10} accent="emerald" />
         <YearChart rows={(d.years ?? []).map(y => ({ name: Number(y.name), value: y.value }))} />
       </section>
@@ -149,19 +149,4 @@ export default async function FamilyPage({ params }: any) {
                     {m.full_name}
                   </p>
                   {m.death_date && (
-                    <p className="mt-0.5 text-[10px] text-gold-500/85 tabular-nums">
-                      {new Date(m.death_date).getFullYear()}
-                    </p>
-                  )}
-                </div>
-              </Link>
-            ))}
-          </div>
-        ) : (
-          <EmptyState title="لا توجد سجلات منشورة لهذا اللقب بعد"
-            action={{ href: "/contribute", label: "ساهم بالتوثيق" }} />
-        )}
-      </section>
-    </main>
-  );
-}
+                    <p className="mt-0.5 text-[10px] text-
