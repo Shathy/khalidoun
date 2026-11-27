@@ -22,7 +22,7 @@ export default function AutocompleteField({
       const { data } = await supabase().from(table)
         .select(table === "families" ? "name, martyrs_count" : "name")
         .ilike("name_norm", `%${q}%`).limit(8);
-      setOpts(data ?? []);
+      setOpts((data as { name: string; martyrs_count?: number }[] | null) ?? []);
     }, 220);
     return () => clearTimeout(t);
   }, [value, table]);
