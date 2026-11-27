@@ -1,8 +1,15 @@
-// lib/types.ts
-export type PublishStatus = "draft" | "review" | "published" | "archived";
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[];
+
+export type PublishStatus = "draft" | "review" | "published" | "archived" | (string & {});
 export type MediaKind = "image" | "video" | "external_link" | "article";
-export type ContributionStatus = "new" | "reviewing" | "accepted" | "rejected";
-export type UserRole = "viewer" | "editor" | "admin";
+export type ContributionStatus = "new" | "reviewing" | "accepted" | "rejected" | (string & {});
+export type UserRole = "viewer" | "editor" | "admin" | (string & {});
 
 export interface Martyr {
   id: number;
@@ -63,75 +70,199 @@ export interface Martyr {
 }
 
 export interface GalleryItem {
-  id: number; martyr_id: number; media_type: MediaKind;
-  file_path: string; file_id: string | null; thumbnail: string | null;
-  caption: string | null; sort_order: number; created_at: string;
+  id: number;
+  martyr_id: number;
+  media_type: MediaKind;
+  file_path: string;
+  file_id: string | null;
+  thumbnail: string | null;
+  caption: string | null;
+  sort_order: number;
+  created_at: string;
 }
 
 export interface Testimonial {
-  id: number; martyr_id: number; author_name: string;
-  relation: string | null; content: string; is_approved: boolean;
-  reviewed_by: string | null; reviewed_at: string | null;
-  ip_hash: string | null; created_at: string;
+  id: number;
+  martyr_id: number;
+  author_name: string;
+  relation: string | null;
+  content: string;
+  is_approved: boolean;
+  reviewed_by: string | null;
+  reviewed_at: string | null;
+  ip_hash: string | null;
+  created_at: string;
 }
 
 export interface Contribution {
-  id: number; martyr_name: string; family_name: string | null;
-  governorate: string | null; district: string | null; death_date: string | null;
-  front: string | null; details: string | null;
-  image_url: string | null; image_file_id: string | null;
-  sender_name: string; sender_phone: string | null; relation: string | null;
-  status: ContributionStatus; admin_note: string | null;
-  linked_martyr_id: number | null; ip_hash: string | null; created_at: string;
+  id: number;
+  martyr_name: string;
+  family_name: string | null;
+  governorate: string | null;
+  district: string | null;
+  death_date: string | null;
+  front: string | null;
+  details: string | null;
+  image_url: string | null;
+  image_file_id: string | null;
+  sender_name: string;
+  sender_phone: string | null;
+  relation: string | null;
+  status: ContributionStatus;
+  admin_note: string | null;
+  linked_martyr_id: number | null;
+  ip_hash: string | null;
+  created_at: string;
 }
 
-export interface Profile { id: string; role: UserRole; name: string | null }
-export interface Family { id: number; name: string; name_norm: string;
-                          aliases: string[] | null; martyrs_count: number }
-export interface Governorate { id: number; name: string }
-export interface District { id: number; governorate_id: number; name: string }
-export interface SubDistrict { id: number; district_id: number; name: string }
+export interface Profile {
+  id: string;
+  role: UserRole;
+  name: string | null;
+}
+
+export interface Family {
+  id: number;
+  name: string;
+  name_norm: string | null;
+  aliases: string[] | null;
+  martyrs_count: number;
+  created_at?: string | null;
+}
+
+export interface Governorate {
+  id: number;
+  name: string;
+  name_norm?: string | null;
+  code?: string | null;
+  lat?: number | null;
+  lng?: number | null;
+  sort_order?: number | null;
+}
+
+export interface District {
+  id: number;
+  governorate_id: number;
+  name: string;
+  name_norm?: string | null;
+}
+
+export interface SubDistrict {
+  id: number;
+  district_id: number;
+  name: string;
+  name_norm?: string | null;
+}
+
+export interface Front {
+  id: number;
+  name: string;
+  name_norm?: string | null;
+  description?: string | null;
+}
+
+export interface FrontSite {
+  id: number;
+  front_id: number;
+  name: string;
+}
+
+export interface MilitaryUnit {
+  id: number;
+  name: string;
+  name_norm?: string | null;
+  parent_id?: number | null;
+}
+
+export interface Candle {
+  id: number;
+  martyr_id: number;
+  ip_hash: string;
+  day_bucket: string;
+  created_at: string | null;
+}
+
+export interface PageView {
+  martyr_id: number;
+  ip_hash: string;
+  day_bucket: string;
+}
 
 export interface AuditEntry {
-  id: number; table_name: string; record_id: string; action: string;
-  actor: string | null; old_status: string | null; new_status: string | null;
-  changed: string[] | null; created_at: string;
+  id: number;
+  table_name: string;
+  record_id: string;
+  action: string;
+  actor: string | null;
+  old_status: string | null;
+  new_status: string | null;
+  changed: string[] | null;
+  created_at: string;
 }
 
 /* ═══════════ مخرجات دوال RPC ═══════════ */
 
 export interface SearchRow {
-  id: number; slug: string; full_name: string; family_name: string | null;
-  birth_governorate: string | null; birth_district: string | null;
-  birth_sub_district: string | null; front: string | null;
-  military_unit: string | null; death_date: string | null;
-  main_image: string | null; candles_count: number;
-  rank: number; total: number;
+  id: number;
+  slug: string;
+  full_name: string;
+  family_name: string | null;
+  birth_governorate: string | null;
+  birth_district: string | null;
+  birth_sub_district: string | null;
+  front: string | null;
+  military_unit: string | null;
+  death_date: string | null;
+  main_image: string | null;
+  candles_count: number;
+  rank: number;
+  total: number;
 }
 
-export interface NameValue { name: string; value: number }
+export interface NameValue {
+  name: string;
+  value: number;
+}
 
 export interface Facets {
-  govs: NameValue[]; fronts: NameValue[];
-  units: NameValue[]; years: NameValue[];
+  govs: NameValue[];
+  fronts: NameValue[];
+  units: NameValue[];
+  years: NameValue[];
 }
 
 export interface StatsOverview {
-  total: number; governorates: number; districts: number; sub_districts: number;
-  families: number; fronts: number; units: number; candles: number;
-  by_gov: NameValue[]; by_front: NameValue[]; by_year: NameValue[];
+  total: number;
+  governorates: number;
+  districts: number;
+  sub_districts: number;
+  families: number;
+  fronts: number;
+  units: number;
+  candles: number;
+  by_gov: NameValue[];
+  by_front: NameValue[];
+  by_year: NameValue[];
 }
 
 export interface FamilyProfile {
-  name: string; total: number;
-  geo: NameValue[]; years: NameValue[];
-  fronts: NameValue[]; units: NameValue[];
+  name: string;
+  total: number;
+  geo: NameValue[];
+  years: NameValue[];
+  fronts: NameValue[];
+  units: NameValue[];
   martyrs: Pick<Martyr, "id" | "slug" | "full_name" | "main_image" | "death_date">[];
 }
 
 export interface OnThisDayRow {
-  id: number; slug: string; full_name: string; main_image: string | null;
-  event_type: "استشهاد" | "ميلاد"; event_date: string; years_ago: number;
+  id: number;
+  slug: string;
+  full_name: string;
+  main_image: string | null;
+  event_type: "استشهاد" | "ميلاد";
+  event_date: string;
+  years_ago: number;
 }
 
 export type CandleResult =
@@ -144,9 +275,17 @@ export type SubmitResult =
 
 /* ═══════════ عقد قاعدة البيانات ═══════════ */
 
-type Row<T> = { Row: T; Insert: Partial<T>; Update: Partial<T> };
+type Row<T> = {
+  Row: T;
+  Insert: Partial<T>;
+  Update: Partial<T>;
+  Relationships: [];
+};
 
 export interface Database {
+  __InternalSupabase?: {
+    PostgrestVersion: "14.17";
+  };
   public: {
     Tables: {
       martyrs: Row<Martyr>;
@@ -157,36 +296,74 @@ export interface Database {
       governorates: Row<Governorate>;
       districts: Row<District>;
       sub_districts: Row<SubDistrict>;
+      fronts: Row<Front>;
+      front_sites: Row<FrontSite>;
+      military_units: Row<MilitaryUnit>;
+      candles: Row<Candle>;
+      page_views: Row<PageView>;
       profiles: Row<Profile>;
       audit_log: Row<AuditEntry>;
+    };
+    Views: {
+      [_ in never]: never;
     };
     Functions: {
       search_martyrs: {
         Args: {
-          q?: string | null; p_gov?: string | null; p_front?: string | null;
-          p_unit?: string | null; p_family?: string | null; p_year?: number | null;
-          p_limit?: number; p_offset?: number;
+          q?: string | null;
+          p_gov?: string | null;
+          p_front?: string | null;
+          p_unit?: string | null;
+          p_family?: string | null;
+          p_year?: number | null;
+          p_limit?: number;
+          p_offset?: number;
         };
         Returns: SearchRow[];
       };
-      martyr_facets:     { Args: Record<string, never>; Returns: Facets };
-      stats_overview:    { Args: Record<string, never>; Returns: StatsOverview };
+      martyr_facets: { Args: Record<string, never>; Returns: Facets };
+      stats_overview: { Args: Record<string, never>; Returns: StatsOverview };
       martyr_of_the_day: { Args: Record<string, never>; Returns: Martyr[] };
-      on_this_day:       { Args: Record<string, never>; Returns: OnThisDayRow[] };
-      family_cloud:      { Args: { p_limit?: number }; Returns: NameValue[] };
-      family_profile:    { Args: { p_name: string }; Returns: FamilyProfile };
-      stats_drilldown:   { Args: { level: string; parent?: string | null }; Returns: NameValue[] };
-      published_slugs:   { Args: Record<string, never>;
-                           Returns: { slug: string; updated_at: string }[] };
-      light_candle:      { Args: { p_martyr_id: number; p_ip_hash: string };
-                           Returns: CandleResult };
-      increment_views:   { Args: { p_slug: string; p_ip_hash?: string | null };
-                           Returns: number };
-      submit_testimonial:{ Args: { p_martyr_id: number; p_author: string;
-                                   p_relation: string | null; p_content: string;
-                                   p_ip_hash: string }; Returns: SubmitResult };
-      submit_contribution:{ Args: { payload: Record<string, unknown>; p_ip_hash: string };
-                            Returns: SubmitResult };
+      on_this_day: { Args: Record<string, never>; Returns: OnThisDayRow[] };
+      family_cloud: { Args: { p_limit?: number }; Returns: NameValue[] };
+      family_profile: { Args: { p_name: string }; Returns: FamilyProfile };
+      stats_drilldown: { Args: { level: string; parent?: string | null }; Returns: NameValue[] };
+      published_slugs: {
+        Args: Record<string, never>;
+        Returns: { slug: string; updated_at: string }[];
+      };
+      light_candle: {
+        Args: { p_martyr_id: number; p_ip_hash: string };
+        Returns: CandleResult;
+      };
+      increment_views: {
+        Args: { p_slug: string; p_ip_hash?: string | null };
+        Returns: number;
+      };
+      submit_testimonial: {
+        Args: {
+          p_martyr_id: number;
+          p_author: string;
+          p_relation: string | null;
+          p_content: string;
+          p_ip_hash: string;
+        };
+        Returns: SubmitResult;
+      };
+      submit_contribution: {
+        Args: { payload: Record<string, unknown>; p_ip_hash: string };
+        Returns: SubmitResult;
+      };
+      is_admin: { Args: Record<string, never>; Returns: boolean };
+      is_staff: { Args: Record<string, never>; Returns: boolean };
+    };
+    Enums: {
+      publish_status: PublishStatus;
+      media_kind: MediaKind;
+      contribution_status: ContributionStatus;
+    };
+    CompositeTypes: {
+      [_ in never]: never;
     };
   };
 }
