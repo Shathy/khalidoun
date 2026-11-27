@@ -31,10 +31,8 @@ export async function generateStaticParams() {
 }
 
 /* ═══════════ جلب البيانات ═══════════ */
-/* ═══════════ جلب البيانات ═══════════ */
 async function getMartyr(slug: string): Promise<MartyrFull | null> {
   const sb = await sbServer();
-  // فك تشفير النص العربي
   const decodedSlug = decodeURIComponent(slug);
 
   const { data } = await sb
@@ -42,11 +40,10 @@ async function getMartyr(slug: string): Promise<MartyrFull | null> {
     .select("*, martyr_gallery(*), martyr_testimonials(*)")
     .eq("slug", decodedSlug)
     .eq("status", "published")
-    .maybeSingle(); // استخدام maybeSingle أفضل لتجنب الأخطاء عند عدم وجود النتيجة
+    .maybeSingle();
 
   return (data as MartyrFull) ?? null;
 }
-
 
 /* ═══════════ الميتاداتا و SEO ═══════════ */
 export async function generateMetadata({ params }: any): Promise<Metadata> {
@@ -84,7 +81,6 @@ export async function generateMetadata({ params }: any): Promise<Metadata> {
       siteName: "خالِدون",
     },
     twitter: { card: "summary_large_image", title, description: desc },
-    // ⚠️ لا تضف images هنا — opengraph-image.tsx يتكفّل بها تلقائياً
   };
 }
 
@@ -111,9 +107,14 @@ export default async function MartyrPage({ params }: any) {
   const m = await getMartyr(slug);
   if (!m) notFound();
 
-  const gallery = [...(m.martyr_gallery ?? [])].sort(
-    (a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)
-  );
+  const gallery = [...(m.martyr_gallery ?? [])]
+    .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+    .map((g) => ({
+      ...g,
+      caption: g.caption ?? undefined,
+      thumbnail: g.thumbnail ?? undefined,
+    }));
+
   const testimonials = (m.martyr_testimonials ?? [])
     .filter((t) => t.is_approved)
     .sort((a, b) => +new Date(b.created_at) - +new Date(a.created_at));
