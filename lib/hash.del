@@ -1,0 +1,12 @@
+// lib/hash.ts — توليد بصمة الزائر على الخادم
+import { createHash } from "crypto";
+
+export function visitorHash(req: Request): string {
+  const h = req.headers;
+  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim()
+          ?? h.get("x-real-ip") ?? "0.0.0.0";
+  const ua = h.get("user-agent") ?? "";
+  return createHash("sha256")
+    .update(`${ip}|${ua}|${process.env.CANDLE_IP_SALT}`)
+    .digest("hex");
+}

@@ -1,26 +1,91 @@
+/* app/globals.css */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* 🌌 الخلفيات */
+  --color-night-950: #070B12;
+  --color-night-900: #0C1220;
+  --color-night-850: #111A2C;
+  --color-night-800: #16223A;
+  --color-night-700: #1E2E4D;
+
+  /* ✨ الذهب — التخليد */
+  --color-gold-200: #F7E9C0;
+  --color-gold-300: #EDD79A;
+  --color-gold-400: #E0C070;
+  --color-gold-500: #C9A227;
+  --color-gold-600: #A8851C;
+
+  /* 🌿 الزمرد — الحياة */
+  --color-emerald-400: #34D399;
+  --color-emerald-500: #10B981;
+  --color-emerald-700: #047857;
+
+  /* 🕯️ لهب الشمعة */
+  --color-flame-300: #FFD98A;
+  --color-flame-500: #FF9E3D;
+
+  --font-body: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-display: "Amiri", "Noto Naskh Arabic", serif;
+
+  --radius-card: 1.25rem;
+  --shadow-glow: 0 0 40px -12px rgba(201,162,39,0.45);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { direction: rtl; scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  background: var(--color-night-950);
+  color: var(--color-gold-200);
+  background-image:
+    radial-gradient(1200px 600px at 80% -10%, rgba(201,162,39,0.10), transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, rgba(16,185,129,0.08), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* 🔮 البطاقة الزجاجية */
+.glass {
+  background: linear-gradient(160deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015));
+  border: 1px solid rgba(201,162,39,0.18);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-radius: var(--radius-card);
+}
+.glass:hover { border-color: rgba(201,162,39,0.42); }
+
+/* 📜 الإطار الذهبي المزخرف */
+.gold-frame { position: relative; }
+.gold-frame::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+  background: linear-gradient(135deg, #C9A227, transparent 35%, transparent 65%, #C9A227);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+}
+
+/* 🕯️ اهتزاز اللهب */
+@keyframes flicker {
+  0%,100% { transform: scale(1) rotate(-1deg); opacity: 1; }
+  25%     { transform: scale(1.08) rotate(1.5deg); opacity: .88; }
+  50%     { transform: scale(.95) rotate(-2deg); opacity: 1; }
+  75%     { transform: scale(1.05) rotate(1deg); opacity: .92; }
+}
+.flame { animation: flicker 2.4s ease-in-out infinite; transform-origin: bottom center; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise .6s cubic-bezier(.22,1,.36,1) both; }
+
+::selection { background: var(--color-gold-500); color: var(--color-night-950); }
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--color-night-900); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--color-gold-600), var(--color-gold-500));
+  border-radius: 99px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }

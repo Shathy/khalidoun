@@ -1,0 +1,198 @@
+// lib/types.ts
+export type PublishStatus = "draft" | "review" | "published" | "archived";
+export type MediaKind = "image" | "video" | "external_link" | "article";
+export type ContributionStatus = "new" | "reviewing" | "accepted" | "rejected";
+export type UserRole = "viewer" | "editor" | "admin";
+
+export interface Martyr {
+  id: number;
+  slug: string | null;
+  full_name: string;
+  nickname: string | null;
+  family_name: string | null;
+  family_id: number | null;
+
+  sub_district_id: number | null;
+  birth_village: string | null;
+  birth_governorate: string | null;
+  birth_district: string | null;
+  birth_sub_district: string | null;
+
+  death_governorate: string | null;
+  death_district: string | null;
+  front: string | null;
+  site: string | null;
+  military_unit: string | null;
+  military_rank: string | null;
+
+  birth_date: string | null;
+  death_date: string | null;
+  death_date_hijri: string | null;
+  birth_month_day: string | null;
+  death_month_day: string | null;
+  death_year: number | null;
+
+  biography: string | null;
+  bio_upbringing: string | null;
+  bio_education: string | null;
+  bio_personal: string | null;
+  bio_military: string | null;
+  bio_martyrdom: string | null;
+  last_words: string | null;
+
+  marital_status: string | null;
+  children_count: number | null;
+  education_level: string | null;
+  occupation: string | null;
+
+  main_image: string | null;
+  main_image_file_id: string | null;
+  main_image_blur: string | null;
+
+  status: PublishStatus;
+  is_featured: boolean | null;
+  candles_count: number;
+  views_count: number;
+  shares_count: number | null;
+  source_ref: string | null;
+  verified_at: string | null;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+  search_doc: string | null;
+}
+
+export interface GalleryItem {
+  id: number; martyr_id: number; media_type: MediaKind;
+  file_path: string; file_id: string | null; thumbnail: string | null;
+  caption: string | null; sort_order: number; created_at: string;
+}
+
+export interface Testimonial {
+  id: number; martyr_id: number; author_name: string;
+  relation: string | null; content: string; is_approved: boolean;
+  reviewed_by: string | null; reviewed_at: string | null;
+  ip_hash: string | null; created_at: string;
+}
+
+export interface Contribution {
+  id: number; martyr_name: string; family_name: string | null;
+  governorate: string | null; district: string | null; death_date: string | null;
+  front: string | null; details: string | null;
+  image_url: string | null; image_file_id: string | null;
+  sender_name: string; sender_phone: string | null; relation: string | null;
+  status: ContributionStatus; admin_note: string | null;
+  linked_martyr_id: number | null; ip_hash: string | null; created_at: string;
+}
+
+export interface Profile { id: string; role: UserRole; name: string | null }
+export interface Family { id: number; name: string; name_norm: string;
+                          aliases: string[] | null; martyrs_count: number }
+export interface Governorate { id: number; name: string }
+export interface District { id: number; governorate_id: number; name: string }
+export interface SubDistrict { id: number; district_id: number; name: string }
+
+export interface AuditEntry {
+  id: number; table_name: string; record_id: string; action: string;
+  actor: string | null; old_status: string | null; new_status: string | null;
+  changed: string[] | null; created_at: string;
+}
+
+/* ═══════════ مخرجات دوال RPC ═══════════ */
+
+export interface SearchRow {
+  id: number; slug: string; full_name: string; family_name: string | null;
+  birth_governorate: string | null; birth_district: string | null;
+  birth_sub_district: string | null; front: string | null;
+  military_unit: string | null; death_date: string | null;
+  main_image: string | null; candles_count: number;
+  rank: number; total: number;
+}
+
+export interface NameValue { name: string; value: number }
+
+export interface Facets {
+  govs: NameValue[]; fronts: NameValue[];
+  units: NameValue[]; years: NameValue[];
+}
+
+export interface StatsOverview {
+  total: number; governorates: number; districts: number; sub_districts: number;
+  families: number; fronts: number; units: number; candles: number;
+  by_gov: NameValue[]; by_front: NameValue[]; by_year: NameValue[];
+}
+
+export interface FamilyProfile {
+  name: string; total: number;
+  geo: NameValue[]; years: NameValue[];
+  fronts: NameValue[]; units: NameValue[];
+  martyrs: Pick<Martyr, "id" | "slug" | "full_name" | "main_image" | "death_date">[];
+}
+
+export interface OnThisDayRow {
+  id: number; slug: string; full_name: string; main_image: string | null;
+  event_type: "استشهاد" | "ميلاد"; event_date: string; years_ago: number;
+}
+
+export type CandleResult =
+  | { ok: true; count: number }
+  | { ok: false; reason: "rate_limited" | "already_today" | "not_found"; count?: number };
+
+export type SubmitResult =
+  | { ok: true }
+  | { ok: false; reason: string };
+
+/* ═══════════ عقد قاعدة البيانات ═══════════ */
+
+type Row<T> = { Row: T; Insert: Partial<T>; Update: Partial<T> };
+
+export interface Database {
+  public: {
+    Tables: {
+      martyrs: Row<Martyr>;
+      martyr_gallery: Row<GalleryItem>;
+      martyr_testimonials: Row<Testimonial>;
+      contributions: Row<Contribution>;
+      families: Row<Family>;
+      governorates: Row<Governorate>;
+      districts: Row<District>;
+      sub_districts: Row<SubDistrict>;
+      profiles: Row<Profile>;
+      audit_log: Row<AuditEntry>;
+    };
+    Functions: {
+      search_martyrs: {
+        Args: {
+          q?: string | null; p_gov?: string | null; p_front?: string | null;
+          p_unit?: string | null; p_family?: string | null; p_year?: number | null;
+          p_limit?: number; p_offset?: number;
+        };
+        Returns: SearchRow[];
+      };
+      martyr_facets:     { Args: Record<string, never>; Returns: Facets };
+      stats_overview:    { Args: Record<string, never>; Returns: StatsOverview };
+      martyr_of_the_day: { Args: Record<string, never>; Returns: Martyr[] };
+      on_this_day:       { Args: Record<string, never>; Returns: OnThisDayRow[] };
+      family_cloud:      { Args: { p_limit?: number }; Returns: NameValue[] };
+      family_profile:    { Args: { p_name: string }; Returns: FamilyProfile };
+      stats_drilldown:   { Args: { level: string; parent?: string | null }; Returns: NameValue[] };
+      published_slugs:   { Args: Record<string, never>;
+                           Returns: { slug: string; updated_at: string }[] };
+      light_candle:      { Args: { p_martyr_id: number; p_ip_hash: string };
+                           Returns: CandleResult };
+      increment_views:   { Args: { p_slug: string; p_ip_hash?: string | null };
+                           Returns: number };
+      submit_testimonial:{ Args: { p_martyr_id: number; p_author: string;
+                                   p_relation: string | null; p_content: string;
+                                   p_ip_hash: string }; Returns: SubmitResult };
+      submit_contribution:{ Args: { payload: Record<string, unknown>; p_ip_hash: string };
+                            Returns: SubmitResult };
+    };
+  };
+}
+
+/** نوع صفحة الشهيد مع علاقاتها */
+export type MartyrFull = Martyr & {
+  martyr_gallery: GalleryItem[];
+  martyr_testimonials: Testimonial[];
+};
