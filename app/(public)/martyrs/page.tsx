@@ -11,8 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/martyrs" },
 };
 
-export default async function MartyrsPage({ searchParams }: any) {
-  const sp = await searchParams;
+export default async function MartyrsPage() {
   const sb = await sbServer();
   const { data: facets } = await sb.rpc("martyr_facets");
 
@@ -27,13 +26,6 @@ export default async function MartyrsPage({ searchParams }: any) {
 
       <MartyrWall
         facets={facets ?? { govs: [], fronts: [], units: [], years: [] }}
-        initialFilters={{
-          q: sp?.q ?? "",
-          gov: sp?.gov ?? null,
-          front: sp?.front ?? null,
-          unit: sp?.unit ?? null,
-          year: sp?.year ? Number(sp.year) : null,
-        }}
       />
     </>
   );
