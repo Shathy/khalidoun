@@ -22,10 +22,10 @@ export default async function Home() {
   ]);
 
   const hero = [
-    { label: "شهيداً موثّقاً", value: s.total,    icon: "🕊️", accent: "gold" as const },
-    { label: "محافظة",         value: s.governorates, icon: "🗺️", accent: "emerald" as const },
-    { label: "لقباً وقبيلة",   value: s.families, icon: "👥", accent: "gold" as const },
-    { label: "شمعة أُنيرت",    value: s.candles,  icon: "🕯️", accent: "flame" as const },
+    { label: "شهيداً موثّقاً", value: s?.total ?? 0,        icon: "🕊️", accent: "gold" as const },
+    { label: "محافظة",         value: s?.governorates ?? 0, icon: "🗺️", accent: "emerald" as const },
+    { label: "لقباً وقبيلة",   value: s?.families ?? 0,     icon: "👥", accent: "gold" as const },
+    { label: "شمعة أُنيرت",    value: s?.candles ?? 0,      icon: "🕯️", accent: "flame" as const },
   ];
 
   return (
@@ -75,7 +75,7 @@ export default async function Home() {
       </section>
 
       <MartyrOfTheDay m={daily?.[0]} />
-      <OnThisDay rows={today ?? []} />
+      <OnThisDay rows={(today ?? []).map(r => ({ ...r, main_image: r.main_image ?? "" }))} />
 
       {/* 🆕 أحدث ما وُثّق */}
       <section className="mx-auto max-w-7xl px-5 py-14">
