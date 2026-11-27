@@ -13,7 +13,7 @@ export type UserRole = "viewer" | "editor" | "admin" | (string & {});
 
 export type Martyr = {
   id: number;
-  slug: string | null;
+  slug: string;
   full_name: string;
   nickname: string | null;
   family_name: string | null;
@@ -75,7 +75,7 @@ export type GalleryItem = {
   media_type: MediaKind;
   file_path: string;
   file_id: string | null;
-  thumbnail: string | null;
+  thumbnail?: string;
   caption: string | null;
   sort_order: number;
   created_at: string;
@@ -259,7 +259,7 @@ export type OnThisDayRow = {
   id: number;
   slug: string;
   full_name: string;
-  main_image: string | null;
+  main_image: string;
   event_type: "استشهاد" | "ميلاد";
   event_date: string;
   years_ago: number;
@@ -289,8 +289,34 @@ export type Database = {
   public: {
     Tables: {
       martyrs: Row<Martyr>;
-      martyr_gallery: Row<GalleryItem>;
-      martyr_testimonials: Row<Testimonial>;
+      martyr_gallery: {
+        Row: GalleryItem;
+        Insert: { [K in keyof GalleryItem]?: GalleryItem[K] | null };
+        Update: { [K in keyof GalleryItem]?: GalleryItem[K] | null };
+        Relationships: [
+          {
+            foreignKeyName: "martyr_gallery_martyr_id_fkey";
+            columns: ["martyr_id"];
+            isOneToOne: false;
+            referencedRelation: "martyrs";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      martyr_testimonials: {
+        Row: Testimonial;
+        Insert: { [K in keyof Testimonial]?: Testimonial[K] | null };
+        Update: { [K in keyof Testimonial]?: Testimonial[K] | null };
+        Relationships: [
+          {
+            foreignKeyName: "martyr_testimonials_martyr_id_fkey";
+            columns: ["martyr_id"];
+            isOneToOne: false;
+            referencedRelation: "martyrs";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       contributions: Row<Contribution>;
       families: Row<Family>;
       governorates: Row<Governorate>;
@@ -303,7 +329,12 @@ export type Database = {
       page_views: Row<PageView>;
       profiles: Row<Profile>;
       audit_log: Row<AuditEntry>;
-      [key: string]: Row<Record<string, any>>;
+      [key: string]: {
+        Row: Record<string, any>;
+        Insert: Record<string, any>;
+        Update: Record<string, any>;
+        Relationships: any[];
+      };
     };
     Views: {
       [_ in never]: never;
