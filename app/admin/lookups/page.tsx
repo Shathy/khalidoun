@@ -34,8 +34,11 @@ export default function Lookups() {
 
     const field = table === "families" ? "family_name"
                 : table === "fronts" ? "front" : "military_unit";
+    const payload = table === "families" ? { family_name: merge.to }
+                  : table === "fronts" ? { front: merge.to }
+                  : { military_unit: merge.to };
 
-    await supabase().from("martyrs").update({ [field]: merge.to }).eq(field, merge.from);
+    await supabase().from("martyrs").update(payload).eq(field, merge.from);
     await supabase().from(table).delete().eq("name", merge.from);
     setMerge(null); load();
   }
@@ -44,7 +47,11 @@ export default function Lookups() {
     const name = prompt("الاسم الصحيح:", old); if (!name || name === old) return;
     const field = table === "families" ? "family_name"
                 : table === "fronts" ? "front" : "military_unit";
-    await supabase().from("martyrs").update({ [field]: name }).eq(field, old);
+    const payload = table === "families" ? { family_name: name }
+                  : table === "fronts" ? { front: name }
+                  : { military_unit: name };
+
+    await supabase().from("martyrs").update(payload).eq(field, old);
     await supabase().from(table).update({ name }).eq("id", id);
     load();
   }
