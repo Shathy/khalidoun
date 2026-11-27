@@ -277,8 +277,8 @@ export type SubmitResult =
 
 type Row<T extends Record<string, unknown>> = {
   Row: T;
-  Insert: Partial<T>;
-  Update: Partial<T>;
+  Insert: { [K in keyof T]?: T[K] | null };
+  Update: { [K in keyof T]?: T[K] | null };
   Relationships: [];
 };
 
@@ -303,6 +303,7 @@ export type Database = {
       page_views: Row<PageView>;
       profiles: Row<Profile>;
       audit_log: Row<AuditEntry>;
+      [key: string]: Row<Record<string, any>>;
     };
     Views: {
       [_ in never]: never;
