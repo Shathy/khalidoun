@@ -39,7 +39,7 @@ export default async function Home() {
 
         <p className="mb-5 inline-block rounded-full border border-gold-500/35 bg-gold-500/10
                       px-5 py-1.5 text-[11px] tracking-[.25em] text-gold-300">
-          م ن ص ة &nbsp;ت و ث ي ق&nbsp; ر س م ي ة
+          منصـة &nbsp;توثيق &nbsp; الشهداء وسيرهم
         </p>
 
         <h1 className="font-display text-6xl leading-[1.15] text-gold-200 md:text-8xl">
@@ -53,7 +53,7 @@ export default async function Home() {
 
         <p className="mx-auto mt-6 max-w-2xl text-sm leading-loose text-gold-200/60">
           سِجلٌّ رقميٌّ يحفظ أسماءهم ووجوههم وقصصهم، ويربط كلَّ شهيدٍ بمسقط رأسه
-          وجبهته وموقع استشهاده — لتبقى ذاكرتنا حيّةً كما بقوا.
+          وجبهته وموقع استشهاده — لتبقى ذاكرتنا حيّةً  .
         </p>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
