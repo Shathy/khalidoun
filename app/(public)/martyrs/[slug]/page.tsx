@@ -202,7 +202,7 @@ export default async function MartyrPage({ params }: any) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ViewTracker slug={slug} />
+      <ViewTracker slug={m.slug!} />
 
       {/* ═══════════ الغلاف البطولي ═══════════ */}
       <header className="relative overflow-hidden">
