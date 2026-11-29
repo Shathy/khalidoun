@@ -13,14 +13,15 @@ export async function POST(req: Request) {
   let slug = "";
   try {
     const body = await req.json();
-    slug = String(body?.slug ?? "").trim();
+    slug = decodeURIComponent(String(body?.slug ?? "")).trim();
   } catch {
     return NextResponse.json({ views: 0 });
   }
 
   // تحقق شكلي: عربي/لاتيني/أرقام/شرطات فقط
-  if (!slug || slug.length > 200 || !/^[\u0621-\u064Aa-z0-9-]+$/i.test(slug))
+  if (!slug || slug.length > 200 || !/^[\u0621-\u064Aa-z0-9-]+$/i.test(slug)) {
     return NextResponse.json({ views: 0 });
+  }
 
   const { data, error } = await sbAdmin.rpc("increment_views", {
     p_slug: slug,
